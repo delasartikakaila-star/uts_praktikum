@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toko Fashion Online</title>
+
+<style>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  background: #0f0f0f;
+  color: white;
+}
+
+/* HEADER */
+header {
+  background: linear-gradient(90deg, #ff0000, #ff00cc, #00ffff, #00ff00);
+  background-size: 300%;
+  animation: gradientMove 5s infinite;
+  text-align: center;
+  padding: 30px;
+  box-shadow: 0 0 30px #ff00cc;
+}
+
+@keyframes gradientMove {
+  0% {background-position: 0%;}
+  100% {background-position: 100%;}
+}
+
+h1 {
+  text-shadow: 0 0 10px white, 0 0 20px #ff00cc;
+}
+
+/* NAV */
+nav {
+  background: #111;
+  text-align: center;
+  padding: 15px;
+}
+
+nav a {
+  color: #0ff;
+  margin: 15px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #ff00cc;
+  text-shadow: 0 0 10px #ff00cc;
+}
+
+/* SECTION */
+section {
+  margin: 50px 0;
+}
+
+h2 {
+  text-align: center;
+  color: #0ff;
+  text-shadow: 0 0 10px #0ff;
+}
+
+/* PRODUK */
+.produk-container {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+}
+
+.card {
+  background: #1a1a1a;
+  padding: 15px;
+  width: 240px;
+  border-radius: 15px;
+  box-shadow: 0 0 15px #0ff;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 25px #ff00cc;
+}
+
+.card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.card h3 {
+  color: #ff00cc;
+}
+
+.card p {
+  color: #0ff;
+}
+
+/* BUTTON */
+button {
+  background: linear-gradient(45deg, #ff00cc, #00ffff, #00ff00);
+  background-size: 200%;
+  color: black;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+button:hover {
+  box-shadow: 0 0 20px #ff00cc;
+  background-position: right;
+}
+
+/* FORM */
+form {
+  background: #1a1a1a;
+  max-width: 400px;
+  margin: auto;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 0 15px #0ff;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+}
+
+/* LIST */
+li {
+  background: #1a1a1a;
+  padding: 10px;
+  margin: 10px auto;
+  border-radius: 10px;
+  max-width: 400px;
+  display: flex;
+  justify-content: space-between;
+  box-shadow: 0 0 10px #0ff;
+}
+
+/* FOOTER */
+footer {
+  background: linear-gradient(90deg, #ff00cc, #00ffff);
+  text-align: center;
+  padding: 20px;
+  color: black;
+}
+
+/* RESPONSIVE */
+@media (max-width:768px){
+  .produk-container {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Toko Fashion Online</h1>
+  <p>Style Keren</p>
+</header>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#produk">Produk</a>
+  <a href="#form">Pembelian</a>
+</nav>
+
+<main>
+
+<section id="produk">
+  <h2>Produk Kami</h2>
+
+  <div class="produk-container">
+
+    <div class="card">
+      <img src="jefri2.jpg">
+      <h3>Baju Casual</h3>
+      <p>Rp100.000</p>
+      <button>Beli</button>
+    </div>
+
+    <div class="card">
+      <img src="jefrii.jpg">
+      <h3>Jaket Stylish</h3>
+      <p>Rp200.000</p>
+      <button>Beli</button>
+    </div>
+
+    <div class="card">
+      <img src="jef3.jpg">
+      <h3>Outfit Keren</h3>
+      <p>Rp150.000</p>
+      <button>Beli</button>
+    </div>
+
+  </div>
+</section>
+
+<section id="form">
+  <h2>Form Pembelian</h2>
+
+  <form id="formBeli">
+    <input type="text" id="nama" placeholder="Nama">
+    <div class="error" id="errNama"></div>
+
+    <input type="email" id="email" placeholder="Email">
+    <div class="error" id="errEmail"></div>
+
+    <input type="number" id="telp" placeholder="No HP">
+    <div class="error" id="errTelp"></div>
+
+    <select id="produkSelect">
+      <option value="">Pilih Produk</option>
+      <option>Baju Casual</option>
+      <option>Jaket Stylish</option>
+    </select>
+
+    <label><input type="radio" name="bayar"> COD</label>
+    <label><input type="radio" name="bayar"> Transfer</label>
+
+    <button type="submit">Beli Sekarang</button>
+  </form>
+</section>
+
+<section>
+  <h2>Produk Dinamis</h2>
+  <ul id="list"></ul>
+
+  <input type="text" id="itemBaru" placeholder="Tambah produk">
+  <button onclick="tambahItem()">Tambah</button>
+</section>
+
+</main>
+
+<footer>
+  <p>&copy; 2026 Fashion Store</p>
+</footer>
+
+<script>
+document.getElementById("formBeli").addEventListener("submit", function(e){
+  e.preventDefault();
+  let valid = true;
+
+  if(nama.value === ""){
+    errNama.innerText = "Nama wajib diisi";
+    valid = false;
+  } else errNama.innerText = "";
+
+  if(!email.value.includes("@")){
+    errEmail.innerText = "Email tidak valid";
+    valid = false;
+  } else errEmail.innerText = "";
+
+  if(telp.value <= 0){
+    errTelp.innerText = "Nomor harus positif";
+    valid = false;
+  } else errTelp.innerText = "";
+
+  if(valid) alert("Pembelian berhasil!");
+});
+
+let data = [
+  {nama:"Baju"},
+  {nama:"Jaket"},
+  {nama:"Celana"},
+  {nama:"Topi"}
+];
+
+function tampil(){
+  list.innerHTML = "";
+  data.forEach((item,i)=>{
+    list.innerHTML += `<li>${item.nama} <button onclick="hapus(${i})">Hapus</button></li>`;
+  });
+}
+
+function tambahItem(){
+  if(itemBaru.value !== ""){
+    data.push({nama:itemBaru.value});
+    itemBaru.value="";
+    tampil();
+  }
+}
+
+function hapus(i){
+  data.splice(i,1);
+  tampil();
+}
+
+tampil();
+</script>
+
+</body>
+</html>
